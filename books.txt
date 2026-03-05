@@ -1,0 +1,5 @@
+B101,The Silent Horizon,Arjun Mehta,Issued,04-03-2026
+B102,Code Beyond Limits,Neha Sharma,Available,-
+B103,Digital Fortress AI,Rohan Kulkarni,Issued,04-03-2026
+B105,Future of Python,Manish Verma,Available,-
+B106,Warmth,Rithvik Singh,Issued,04-03-2026

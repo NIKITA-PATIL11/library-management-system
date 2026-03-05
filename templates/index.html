@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>📚 Library Management System</h1>
+
+<div class="stats">
+    <p>Total Books: {{ total }}</p>
+    <p>Issued Books: {{ issued_count }}</p>
+</div>
+
+<form action="/search" method="POST">
+    <input type="text" name="keyword" placeholder="Search by title or author">
+    <button type="submit">Search</button>
+</form>
+
+<br>
+<a href="/add" class="btn">Add Book</a>
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>Title</th>
+    <th>Author</th>
+    <th>Status</th>
+    <th>Issue Date</th>
+    <th>Actions</th>
+</tr>
+
+{% for book in books %}
+<tr>
+    <td>{{ book[0] }}</td>
+    <td>{{ book[1] }}</td>
+    <td>{{ book[2] }}</td>
+    <td>{{ book[3] }}</td>
+    <td>{{ book[4] }}</td>
+    <td>
+        {% if book[3] == "Available" %}
+            <a href="/issue/{{ book[0] }}">Issue</a>
+        {% else %}
+            <a href="/return/{{ book[0] }}">Return</a>
+        {% endif %}
+        |
+        <a href="/delete/{{ book[0] }}">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+</body>
+</html>
